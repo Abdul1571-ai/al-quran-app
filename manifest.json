@@ -1,0 +1,26 @@
+{
+"id": "./",
+"name": "Al-Quran - Read and Listen",
+"short_name": "Al-Quran",
+"description": "Read the Holy Quran with translations, audio recitation, prayer times and more.",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#ffffff",
+"theme_color": "#14532d",
+"categories": [
+"education",
+"books",
+"lifestyle"
+],
+"lang": "en",
+"icons": [
+{
+"src": "./icons/icon.svg",
+"sizes": "any",
+"type": "image/svg+xml",
+"purpose": "any"
+}
+]
+}

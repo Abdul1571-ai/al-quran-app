@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#124b35">
+<meta name="description" content="Read the Holy Quran with Arabic text, translations, audio recitation, prayer times and more.">
+
+<title>Al-Quran | The Holy Quran</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head><body><!-- HEADER --><header class="app-header"><div class="header-logo">
+    <span class="logo-icon">☪</span>
+
+    <div>
+        <h1>Al-Quran</h1>
+        <p>The Noble Quran</p>
+    </div>
+</div>
+
+<div class="header-actions">
+
+    <button id="themeToggle" class="icon-button" aria-label="Toggle theme">
+        🌙
+    </button>
+
+    <button id="menuToggle" class="icon-button" aria-label="Open menu">
+        ☰
+    </button>
+
+</div>
+
+</header><!-- NAVIGATION --><nav id="navMenu" class="nav-menu"><a href="#home">Home</a>
+<a href="#surahs">Surahs</a>
+<a href="#daily">Daily Ayah</a>
+<a href="#tasbih">Tasbih</a>
+<a href="#prayer">Prayer Times</a>
+<a href="#qibla">Qibla</a>
+
+</nav><!-- MAIN CONTENT --><main id="home" class="app-container"><!-- WELCOME SECTION --><section class="welcome-section"><div class="welcome-content">
+
+    <p class="welcome-label">ASSALAMU ALAIKUM</p>
+
+    <h2>Read. Reflect. Remember Allah.</h2>
+
+    <p>
+        Your daily companion for reading and understanding
+        the Holy Quran.
+    </p>
+
+    <a href="#surahs" class="primary-button">
+        Start Reading
+    </a>
+
+</div>
+
+<div class="welcome-decoration">
+    ☪
+</div>
+
+</section><!-- CONTINUE READING --><section class="continue-section"><div class="section-heading">
+    <div>
+        <h2>Continue Reading</h2>
+        <p>Continue where you stopped.</p>
+    </div>
+</div>
+
+<div class="continue-card">
+
+    <div class="continue-icon">📖</div>
+
+    <div class="continue-details">
+        <h3 id="lastReadText">You haven't started reading yet.</h3>
+        <p>Your last reading position</p>
+    </div>
+
+    <button id="continueButton" class="small-button">
+        Continue
+    </button>
+
+</div>
+
+</section><!-- DAILY AYAH --><section id="daily" class="daily-section"><div class="section-heading">
+    <div>
+        <h2>Daily Ayah</h2>
+        <p>A beautiful reminder from the Quran.</p>
+    </div>
+</div>
+
+<div class="daily-card">
+
+    <div class="daily-label">
+        ✨ AYAH OF THE DAY
+    </div>
+
+    <p id="dailyArabic" class="daily-arabic" dir="rtl">
+        جاري تحميل الآية...
+    </p>
+
+    <p id="dailyTranslation" class="daily-translation">
+        Loading today's Quran verse...
+    </p>
+
+    <p id="dailyReference" class="daily-reference"></p>
+
+    <button id="dailyShare" class="secondary-button">
+        ↗ Share Ayah
+    </button>
+
+</div>
+
+</section><!-- SURAH SECTION --><section id="surahs" class="surahs-section"><div class="section-heading">
+
+    <div>
+        <h2>Holy Quran</h2>
+        <p>Explore all 114 Surahs.</p>
+    </div>
+
+    <span class="surah-count">114 Surahs</span>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="search-container">
+
+    <span>🔍</span>
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search Surah by name or number..."
+        autocomplete="off"
+    >
+
+</div>
+
+
+<!-- FILTERS -->
+
+<div class="filter-container">
+
+    <button class="filter-btn active" data-filter="all">
+        All
+    </button>
+
+    <button class="filter-btn" data-filter="Meccan">
+        Meccan
+    </button>
+
+    <button class="filter-btn" data-filter="Medinan">
+        Medinan
+    </button>
+
+    <button class="filter-btn" data-filter="bookmarks">
+        Bookmarks
+    </button>
+
+</div>
+
+
+<!-- SURAH LIST -->
+
+<div id="surahList" class="surah-list">
+
+    <div class="loading">
+        Loading Surahs...
+    </div>
+
+</div>
+
+</section><!-- QURAN READER --><section id="reader" class="reader-section" style="display:none;"><div class="reader-header">
+
+    <button id="backButton" class="secondary-button">
+        ← Back to Surahs
+    </button>
+
+    <h2 id="readerSurahName">Surah Name</h2>
+
+    <p id="readerSurahInfo"></p>
+
+</div>
+
+
+<!-- TRANSLATION SELECTOR -->
+
+<div class="reader-settings">
+
+    <label for="translationSelect">
+        Translation:
+    </label>
+
+    <select id="translationSelect">
+
+        <option value="en.sahih">
+            English
+        </option>
+
+        <option value="ha" disabled>
+            Hausa
+        </option>
+
+    </select>
+
+    <button id="downloadSurah" class="secondary-button">
+        ↓ Save Offline
+    </button>
+
+</div>
+
+
+<!-- AUDIO PLAYER -->
+
+<div class="audio-section">
+
+    <h3>Quran Recitation</h3>
+
+    <label for="reciterSelect">
+        Select Reciter:
+    </label>
+
+    <select id="reciterSelect">
+
+        <option value="ar.alafasy">
+            Mishary Alafasy
+        </option>
+
+        <option value="ar.abdurrahmaansudais">
+            Abdul Rahman Al-Sudais
+        </option>
+
+        <option value="ar.mahermuaiqly">
+            Maher Al-Muaiqly
+        </option>
+
+    </select>
+
+    <div class="audio-controls">
+
+        <button id="playButton" class="play-button">
+            ▶ Play
+        </button>
+
+        <span id="audioStatus">
+            Ready to play
+        </span>
+
+    </div>
+
+    <audio id="quranAudio" preload="none"></audio>
+
+    <input
+        type="range"
+        id="audioProgress"
+        min="0"
+        max="100"
+        value="0"
+    >
+
+    <div class="audio-time">
+
+        <span id="currentTime">0:00</span>
+
+        <span id="duration">0:00</span>
+
+    </div>
+
+</div>
+
+
+<p id="readerMessage" class="reader-message"></p>
+
+
+<!-- VERSES -->
+
+<div id="versesContainer" class="verses-container">
+
+</div>
+
+
+<!-- SURAH NAVIGATION -->
+
+<div class="reader-navigation">
+
+    <button id="previousSurah" class="secondary-button">
+        ← Previous Surah
+    </button>
+
+    <button id="nextSurah" class="primary-button">
+        Next Surah →
+    </button>
+
+</div>
+
+</section>
+<!-- BOOKMARKS --><section id="bookmarks" class="bookmarks-section"><div class="section-heading">
+
+    <div>
+        <h2>My Bookmarks</h2>
+        <p>Your saved Quran verses.</p>
+    </div>
+
+    <button id="viewBookmarks" class="secondary-button">
+        🔖 View Bookmarks
+    </button>
+
+</div>
+
+<div id="bookmarkResults" class="bookmark-results">
+
+    <p>Your saved Ayahs will appear here.</p>
+
+</div>
+
+</section><!-- TASBIH COUNTER --><section id="tasbih" class="tasbih-section"><div class="section-heading">
+
+    <div>
+        <h2>Digital Tasbih</h2>
+        <p>Remember Allah throughout your day.</p>
+    </div>
+
+</div>
+
+<div class="tasbih-card">
+
+    <div class="tasbih-decoration">☪</div>
+
+    <p class="tasbih-label">YOUR COUNT</p>
+
+    <div id="tasbihCount" class="tasbih-count">
+        0
+    </div>
+
+    <button id="tasbihAdd" class="tasbih-add">
+        + TASBIH
+    </button>
+
+    <button id="tasbihReset" class="secondary-button">
+        Reset Counter
+    </button>
+
+</div>
+
+</section><!-- PRAYER TIMES --><section id="prayer" class="prayer-section"><div class="section-heading">
+
+    <div>
+        <h2>Prayer Times</h2>
+        <p>Daily prayer schedule for your location.</p>
+    </div>
+
+</div>
+
+<div class="prayer-card">
+
+    <div class="prayer-location">
+
+        <span>📍</span>
+
+        <span id="prayerLocation">
+            Location not selected
+        </span>
+
+    </div>
+
+    <button id="getPrayerTimes" class="primary-button">
+        Get Prayer Times
+    </button>
+
+    <div id="prayerResults" class="prayer-results">
+
+        <p>
+            Allow location access to calculate prayer times.
+        </p>
+
+    </div>
+
+</div>
+
+</section><!-- QIBLA DIRECTION --><section id="qibla" class="qibla-section"><div class="section-heading">
+
+    <div>
+        <h2>Qibla Direction</h2>
+        <p>Find the direction of the Holy Kaaba.</p>
+    </div>
+
+</div>
+
+<div class="qibla-card">
+
+    <div id="qiblaCompass" class="qibla-compass">
+
+        <span class="compass-north">N</span>
+
+        <span class="compass-center">☪</span>
+
+        <span class="compass-arrow">▲</span>
+
+    </div>
+
+    <p id="qiblaLocation">
+        Your Qibla direction will appear here.
+    </p>
+
+    <h3 id="qiblaResult">--°</h3>
+
+    <button id="getQibla" class="primary-button">
+        Find Qibla
+    </button>
+
+    <p class="qibla-note">
+        This shows the calculated Qibla bearing from your location.
+        Use a calibrated compass for physical direction.
+    </p>
+
+</div>
+
+</section><!-- ABOUT SECTION --><section class="about-section"><div class="about-icon">☪</div>
+
+<h2>About Al-Quran</h2>
+
+<p>
+    Al-Quran is designed to help Muslims read, understand
+    and reflect on the Holy Quran wherever they are.
+</p>
+
+<p class="about-footer">
+    May Allah guide us and accept our good deeds. Ameen.
+</p>
+
+</section></main><!-- FOOTER --><footer class="app-footer"><div class="footer-logo">
+    ☪ Al-Quran
+</div>
+
+<p>
+    Read the Quran. Remember Allah.
+</p>
+
+<p class="copyright">
+    &copy; <span id="currentYear"></span> Al-Quran App
+</p>
+
+</footer><!-- NOTIFICATION --><div id="toast" class="toast"></div><!-- JAVASCRIPT --><script src="script.js" defer></script></body>
+</html>
