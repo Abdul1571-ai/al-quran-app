@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 512 512">
+
+<rect width="512" height="512"
+rx="110" fill="#14532d"/>
+
+<circle cx="256" cy="256" r="175"
+fill="#ffffff" opacity="0.08"/>
+
+<path d="M145 135
+Q200 110 256 145
+Q312 110 367 135
+L367 355
+Q312 330 256 365
+Q200 330 145 355 Z"
+fill="#ffffff"/>
+
+<path d="M256 145 L256 365"
+stroke="#d4af37"
+stroke-width="9"
+fill="none"/>
+
+<path d="M175 190 Q210 180 235 195
+M175 230 Q210 220 235 235
+M277 195 Q310 180 337 190
+M277 235 Q310 220 337 230"
+stroke="#14532d"
+stroke-width="9"
+stroke-linecap="round"
+fill="none"/>
+
+<path d="M256 65 L270 95 L303 100
+L279 123 L285 155
+L256 139 L227 155
+L233 123 L209 100
+L242 95 Z"
+fill="#d4af37"/>
+
+</svg>
