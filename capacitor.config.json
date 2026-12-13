@@ -1,0 +1,6 @@
+{
+"appId": "com.acdigital.alquran",
+"appName": "Al-Quran",
+"webDir": "www",
+"bundledWebRuntime": false
+}
