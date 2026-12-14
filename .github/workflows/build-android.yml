@@ -12,6 +12,7 @@ on:
       - "manifest.json"
       - "service-worker.js"
       - "icons/**"
+      - "assets/**"
       - "package.json"
       - "package-lock.json"
       - "capacitor.config.json"
@@ -43,6 +44,12 @@ jobs:
 
       - name: Prepare web assets
         run: npm run build
+
+      - name: Install Capacitor Assets
+        run: npm install --no-save --package-lock=false @capacitor/assets
+
+      - name: Generate Android app icons
+        run: npx capacitor-assets generate --android
 
       - name: Create Android project
         run: npx cap add android
