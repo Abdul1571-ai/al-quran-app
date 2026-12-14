@@ -4,7 +4,8 @@
 "private": true,
 "description": "Al-Quran Android application",
 "scripts": {
-"build": "echo Preparing Al-Quran Android app"
+"build": "node scripts/build.mjs",
+"android": "npm run build && npx cap sync android"
 },
 "dependencies": {
 "@capacitor/core": "^8.0.0"
