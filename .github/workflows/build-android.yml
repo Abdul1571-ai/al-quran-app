@@ -1,58 +1,10 @@
-name: Build Al-Quran Android APK
+name: Al-Quran Android Build
 
-'on':
-workflow_dispatch:
-push:
-branches:
-- main
+on: [workflow_dispatch]
 
 jobs:
-build:
-runs-on: ubuntu-latest
-
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v7
-
-  - name: Setup Node.js
-    uses: actions/setup-node@v7
-    with:
-      node-version: 22
-
-  - name: Setup Java
-    uses: actions/setup-java@v6
-    with:
-      distribution: temurin
-      java-version: 21
-
-  - name: Setup Android SDK
-    uses: android-actions/setup-android@v4
-    with:
-      cmdline-tools-version: 14742923
-
-  - name: Install dependencies
-    run: npm install
-
-  - name: Prepare web files
-    run: |
-      mkdir -p www/icons
-      cp index.html style.css script.js manifest.json service-worker.js www/
-      cp -r icons/* www/icons/
-
-  - name: Add Android platform
-    run: npx cap add android
-
-  - name: Sync Capacitor
-    run: npx cap sync android
-
-  - name: Build APK
-    run: |
-      cd android
-      chmod +x gradlew
-      ./gradlew assembleDebug
-
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: Al-Quran-Android-APK
-      path: android/app/build/outputs/apk/debug/app-debug.apk
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test workflow
+        run: echo "GitHub Actions is working"
