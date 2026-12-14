@@ -51,6 +51,11 @@ jobs:
       - name: Generate Android app icons
         run: npx capacitor-assets generate --android
 
+      - name: Use generated icons on all Android versions
+        run: |
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml \
+            android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
       - name: Create Android project
         run: npx cap add android
         if: ${{ !hashFiles('android/gradlew') }}
